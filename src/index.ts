@@ -1,6 +1,15 @@
 export {
   Flipbook,
+  type CoverMode,
   type FlipDirection,
+  type FlipbookAnimationOptions,
+  type FlipbookClassNames,
+  type FlipbookControlsOptions,
+  type FlipbookGestureOptions,
   type FlipbookHandle,
+  type FlipbookPageDepthOptions,
   type FlipbookProps,
+  type PageMode,
+  type ReadingDirection,
+  type ResolvedPageMode,
 } from './Flipbook'

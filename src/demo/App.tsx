@@ -5,29 +5,34 @@ import './demo.css'
 
 const pages = [
   {
-    kicker: 'Chapter 01',
-    title: 'A page turn with weight',
-    body: 'Paeji gives React apps a book surface with keyboard navigation, imperative controls, and animation defaults that feel deliberate.',
+    kicker: 'Cover',
+    title: 'Paeji',
+    body: 'A responsive React flipbook primitive with cover-aware page turns.',
   },
   {
-    kicker: 'API',
-    title: 'Pass pages as data or children',
-    body: 'Use the pages prop for generated content, or compose page nodes directly as children when layout needs a stronger hand.',
+    kicker: 'Chapter 01',
+    title: 'A page turn with weight',
+    body: 'GSAP drives the turn layer while React owns the page model and public state.',
   },
   {
     kicker: 'Control',
-    title: 'Own the state when needed',
-    body: 'The component works uncontrolled by default and exposes pageIndex, onPageChange, and a ref API for product flows.',
+    title: 'Covers behave like covers',
+    body: 'The first page opens alone, interior pages become spreads, and the back cover closes alone.',
   },
   {
-    kicker: 'Motion',
-    title: 'Tunable animation primitives',
-    body: 'Duration, perspective, dimensions, and styling hooks are surfaced so each flipbook can match its surrounding interface.',
+    kicker: 'Responsive',
+    title: 'Single page when space is tight',
+    body: 'Auto mode keeps the desktop book spread and collapses to one page on narrow screens.',
   },
   {
-    kicker: 'Next',
-    title: 'Ready for richer gestures',
-    body: 'This foundation leaves clear room for drag progress, shadows, sound, custom page renderers, and virtualization later.',
+    kicker: 'API',
+    title: 'Bring your own reader shell',
+    body: 'Use the built-in controls or hide them and drive navigation with refs and external UI.',
+  },
+  {
+    kicker: 'Back',
+    title: 'Ready for product surfaces',
+    body: 'Page depth, drag thresholds, direction, and animation knobs are exposed without turning Paeji into a hosted reader.',
   },
 ]
 
@@ -43,7 +48,10 @@ export function App() {
 
       <Flipbook
         ref={flipbookRef}
+        animation={{ durationMs: 1180, ease: 'power2.out', perspective: 2400 }}
         ariaLabel="Paeji product demo flipbook"
+        gestures={{ dragThreshold: 0.36 }}
+        pageDepth={{ max: 12, width: 30 }}
         pages={pages.map((page) => (
           <section className="demo-page" key={page.title}>
             <p>{page.kicker}</p>

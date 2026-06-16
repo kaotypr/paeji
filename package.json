@@ -1,0 +1,44 @@
+{
+  "name": "paeji",
+  "version": "0.0.0",
+  "description": "A React flipbook component library with page-turn animation primitives.",
+  "type": "module",
+  "main": "./dist/paeji.cjs",
+  "module": "./dist/paeji.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/paeji.js",
+      "require": "./dist/paeji.cjs"
+    },
+    "./styles.css": "./dist/paeji.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc && cp src/styles.css dist/paeji.css",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0 || >=19.0.0",
+    "react-dom": ">=18.0.0 || >=19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.12"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  }
+}

@@ -1,0 +1,172 @@
+.paeji-flipbook {
+  --paeji-paper: #fffdf8;
+  --paeji-paper-muted: #f4efe5;
+  --paeji-ink: #1c1712;
+  --paeji-border: rgba(28, 23, 18, 0.16);
+  --paeji-shadow: rgba(28, 23, 18, 0.22);
+  --paeji-gutter: rgba(28, 23, 18, 0.18);
+  --paeji-fold-shadow: 0;
+  --paeji-fold-highlight: 0;
+
+  color: var(--paeji-ink);
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  width: var(--paeji-width);
+  max-width: 100%;
+}
+
+.paeji-flipbook:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 8px;
+}
+
+.paeji-flipbook__stage {
+  aspect-ratio: var(--paeji-aspect-ratio);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.4%,
+      var(--paeji-gutter),
+      transparent 50.6%
+    ),
+    var(--paeji-paper-muted);
+  border: 1px solid var(--paeji-border);
+  box-shadow: 0 24px 60px -32px var(--paeji-shadow);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: var(--paeji-height);
+  isolation: isolate;
+  overflow: hidden;
+  perspective: var(--paeji-perspective);
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  width: 100%;
+}
+
+.paeji-flipbook__page,
+.paeji-flipbook__turn {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent 22%),
+    var(--paeji-paper);
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(20px, 5vw, 52px);
+}
+
+.paeji-flipbook__page--left {
+  box-shadow: inset -22px 0 36px -34px var(--paeji-shadow);
+}
+
+.paeji-flipbook__page--right {
+  box-shadow: inset 22px 0 36px -34px var(--paeji-shadow);
+}
+
+.paeji-flipbook__turn {
+  backface-visibility: hidden;
+  bottom: 0;
+  box-shadow:
+    calc(var(--paeji-fold-shadow) * -34px) 18px 46px -28px
+      rgba(28, 23, 18, calc(var(--paeji-fold-shadow) * 0.78)),
+    inset calc(var(--paeji-fold-shadow) * 24px) 0 34px
+      rgba(28, 23, 18, calc(var(--paeji-fold-shadow) * 0.38));
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transform-style: preserve-3d;
+  width: 50%;
+  z-index: 2;
+}
+
+.paeji-flipbook__turn::before,
+.paeji-flipbook__turn::after {
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.paeji-flipbook__turn::before {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, calc(var(--paeji-fold-highlight) * 0.92)),
+      transparent 28%,
+      rgba(28, 23, 18, calc(var(--paeji-fold-shadow) * 0.28)) 92%
+    );
+  mix-blend-mode: multiply;
+}
+
+.paeji-flipbook__turn::after {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 44%,
+      rgba(255, 255, 255, calc(var(--paeji-fold-highlight) * 0.7)) 48%,
+      rgba(28, 23, 18, calc(var(--paeji-fold-shadow) * 0.48)) 52%,
+      transparent 58%
+    );
+  transform: translateX(calc(var(--paeji-fold-shadow) * -12%));
+}
+
+.paeji-flipbook__turn-content {
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.paeji-flipbook[data-turn='next'] .paeji-flipbook__turn {
+  left: 50%;
+  opacity: 1;
+  transform-origin: left center;
+}
+
+.paeji-flipbook[data-turn='previous'] .paeji-flipbook__turn {
+  left: 0;
+  opacity: 1;
+  transform-origin: right center;
+}
+
+.paeji-flipbook[data-turn='previous'] .paeji-flipbook__turn {
+  box-shadow:
+    calc(var(--paeji-fold-shadow) * 34px) 18px 46px -28px
+      rgba(28, 23, 18, calc(var(--paeji-fold-shadow) * 0.78)),
+    inset calc(var(--paeji-fold-shadow) * -24px) 0 34px
+      rgba(28, 23, 18, calc(var(--paeji-fold-shadow) * 0.38));
+}
+
+.paeji-flipbook[data-turn='previous'] .paeji-flipbook__turn::before,
+.paeji-flipbook[data-turn='previous'] .paeji-flipbook__turn::after {
+  transform: scaleX(-1);
+}
+
+.paeji-flipbook__controls {
+  align-items: center;
+  display: flex;
+  font: 500 14px/1 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  gap: 12px;
+}
+
+.paeji-flipbook__controls button {
+  background: var(--paeji-ink);
+  border: 0;
+  color: var(--paeji-paper);
+  cursor: pointer;
+  font: inherit;
+  padding: 9px 13px;
+}
+
+.paeji-flipbook__controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paeji-flipbook__turn {
+    transition-duration: 1ms;
+  }
+}
